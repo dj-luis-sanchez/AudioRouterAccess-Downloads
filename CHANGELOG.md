@@ -1,6 +1,14 @@
 # Historial de cambios
 
-Las versiones 0.4.x están en desarrollo y se publican aquí en cuanto compilan.
+Cada versión se publica aquí en cuanto compila.
+
+## 1.0.0
+- Primera versión estable.
+- Instalador (`AudioRouterAccess-Setup.exe`): instala en Archivos de programa, crea el acceso en el menú Inicio, se puede desinstalar desde "Agregar o quitar programas" y ofrece "Iniciar con Windows". La versión portátil (`AudioRouterAccess.exe`) sigue disponible.
+- Iniciar con Windows, escondido en la bandeja, y opción de iniciar minimizado.
+- Los programas marcados se recuerdan y se marcan solos al aparecer su ventana. Cada programa guarda su propio volumen.
+- El actualizador distingue entre la versión instalada (descarga el instalador) y la portátil (se reemplaza a sí misma). El archivo `version.txt` pasa a tener cinco líneas.
+- Textos, menús y documentación revisados: ortografía, tildes y puntuación.
 
 ## 0.4.17
 - Atajo global Ctrl+Alt+H: oculta la ventana a la bandeja o la muestra, aunque otra ventana tenga el foco. La captura sigue.
