@@ -1,2 +1,3 @@
-0.0.0
-https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/latest
+0.4.17
+https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v0.4.17/AudioRouterAccess.exe
+09d20dbed460fdb94ef8fbe7ad20caaf9b060c080fd7cf071c7a531212d16c6f
