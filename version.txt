@@ -1,5 +1,11 @@
-1.0.0
-https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v1.0.0/AudioRouterAccess.exe
-54bfe482a13adf753c2d24b3eb532c78da211802cb866c27c865eb29a7d21443
-https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v1.0.0/AudioRouterAccess-Setup.exe
-5110a03be9c2965f4a0df3fee1382177a99d920b7048ae09044e5dc0240012f9
+1.2.0
+https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v1.2.0/AudioRouterAccess.exe
+df36c9e769ad9319d7d73de975249402086db37000a44d765ce98ecf708b1e40
+https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v1.2.0/AudioRouterAccess-Setup.exe
+83aaa991506cf98bdffde39cef8e177a84ea2587dba85b1a0b0afe6f49a09c19
+Nuevo atajo para activar y desactivar Capturar solo NVDA: Ctrl+Alt+Mayús+N, funciona desde cualquier ventana.
+Todos los atajos de teclado se pueden cambiar en Opciones, Atajos de teclado.
+NVDA dice lo que hizo cada atajo, por ejemplo Captura de NVDA activada.
+Menús reorganizados en Captura, Programas, Dispositivos, Opciones y Ayuda.
+Antes de actualizar ahora se muestran las novedades y tú decides si actualizas.
+Mejoras y correcciones acumuladas de las versiones anteriores.
