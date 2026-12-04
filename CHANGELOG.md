@@ -2,6 +2,14 @@
 
 Cada versión se publica aquí en cuanto compila.
 
+## 1.2.0
+- Nuevo atajo global Ctrl+Alt+Mayús+N para activar y desactivar Capturar solo NVDA, desde cualquier ventana.
+- Todos los atajos de teclado se pueden cambiar en Opciones, Atajos de teclado.
+- NVDA dice lo que hizo cada atajo, por ejemplo "Captura de NVDA activada". Para esto se usa la biblioteca NVDA Controller Client, de NV Access (LGPL 2.1).
+- Menús reorganizados en Captura, Programas, Dispositivos, Opciones y Ayuda.
+- Antes de actualizar se muestran las novedades y tú decides si actualizas. El archivo `version.txt` agrega las novedades desde la línea 6.
+- Mejoras y correcciones acumuladas de las versiones anteriores.
+
 ## 1.0.0
 - Primera versión estable.
 - Instalador (`AudioRouterAccess-Setup.exe`): instala en Archivos de programa, crea el acceso en el menú Inicio, se puede desinstalar desde "Agregar o quitar programas" y ofrece "Iniciar con Windows". La versión portátil (`AudioRouterAccess.exe`) sigue disponible.
