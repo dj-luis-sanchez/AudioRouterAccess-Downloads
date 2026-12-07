@@ -1,11 +1,18 @@
-1.2.0
-https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v1.2.0/AudioRouterAccess.exe
-df36c9e769ad9319d7d73de975249402086db37000a44d765ce98ecf708b1e40
-https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v1.2.0/AudioRouterAccess-Setup.exe
-83aaa991506cf98bdffde39cef8e177a84ea2587dba85b1a0b0afe6f49a09c19
-Nuevo atajo para activar y desactivar Capturar solo NVDA: Ctrl+Alt+Mayús+N, funciona desde cualquier ventana.
-Todos los atajos de teclado se pueden cambiar en Opciones, Atajos de teclado.
-NVDA dice lo que hizo cada atajo, por ejemplo Captura de NVDA activada.
-Menús reorganizados en Captura, Programas, Dispositivos, Opciones y Ayuda.
-Antes de actualizar ahora se muestran las novedades y tú decides si actualizas.
-Mejoras y correcciones acumuladas de las versiones anteriores.
+2.0.0
+https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.0.0/AudioRouterAccess.exe
+8f7c8d06baa106d16d36000303ce66acfe80c6bf32a57a534e2c1e61863fbcbe
+https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.0.0/AudioRouterAccess-Setup.exe
+d81da62889a49cc1b84d4ff5617a606d5fb61bc274796550c7b6d31350d4a103
+Ventana organizada en tres pestañas: Captura, Salidas y Grabación, con accesos directos entre ellas.
+Casillas independientes por ventana para Captura y Grabación; se restauran las marcas guardadas solo si el programa tiene una sola ventana.
+Varias ventanas del mismo proceso aparecen en una sola fila y las marcas siguen a la ventana aunque cambie el título.
+Grabadora para guardar una mezcla o archivos separados por programa, en WAV o MP3, aunque no se envíe el sonido a una salida.
+Pausa y reanudación de la grabación en el mismo archivo, sin cortes ni espacios vacíos.
+Volumen de grabación general y por programa, de 0 a 100; 50 conserva el volumen original.
+Hasta cuatro salidas simultáneas, con volumen, silencio, atajos, programas y envío de voz NVDA independientes.
+Puedes sumar la voz de NVDA a lo que capturas sin cambiar las demás selecciones.
+Ayuda integrada en español: F1 para la ayuda completa y Mayús+F1 para la ayuda rápida para avanzados.
+Atajos asignables para casi todas las acciones; las acciones sin tecla de fábrica aparecen como «Sin atajo».
+Búfer de audio configurable entre 500 y 3000 ms e intervalo de actualización de ventanas ajustable o desactivado.
+Menos trabajo repetido, listas más ágiles y menor uso de recursos cuando el programa está inactivo en la bandeja.
+Registro más claro de la grabación y reinicio automático de las fuentes que dejan de entregar audio.
