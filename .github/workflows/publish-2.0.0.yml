@@ -1,0 +1,163 @@
+name: Publish AudioRouterAccess 2.0.0
+
+on:
+  workflow_dispatch:
+    inputs:
+      portable_url:
+        description: Temporary direct URL for the validated portable EXE (d.tmpfile.link)
+        required: true
+        type: string
+      portable_sha256:
+        description: Exact SHA-256 printed by the build run
+        required: true
+        type: string
+      portable_bytes:
+        description: Exact byte count printed by the build run
+        required: true
+        type: string
+      setup_url:
+        description: Temporary direct URL for the validated setup EXE (d.tmpfile.link)
+        required: true
+        type: string
+      setup_sha256:
+        description: Exact SHA-256 printed by the build run
+        required: true
+        type: string
+      setup_bytes:
+        description: Exact byte count printed by the build run
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify both executables
+        env:
+          PORTABLE_URL: ${{ inputs.portable_url }}
+          PORTABLE_SHA256: ${{ inputs.portable_sha256 }}
+          PORTABLE_BYTES: ${{ inputs.portable_bytes }}
+          SETUP_URL: ${{ inputs.setup_url }}
+          SETUP_SHA256: ${{ inputs.setup_sha256 }}
+          SETUP_BYTES: ${{ inputs.setup_bytes }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$PORTABLE_URL" == https://d.tmpfile.link/public/* ]]
+          [[ "$SETUP_URL" == https://d.tmpfile.link/public/* ]]
+          [[ "$PORTABLE_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$SETUP_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$PORTABLE_BYTES" =~ ^[0-9]{7,8}$ ]]
+          [[ "$SETUP_BYTES" =~ ^[0-9]{7,8}$ ]]
+          curl --fail --location --silent --show-error "$PORTABLE_URL" --output AudioRouterAccess.exe
+          curl --fail --location --silent --show-error "$SETUP_URL" --output AudioRouterAccess-Setup.exe
+          actual_portable_bytes=$(stat -c '%s' AudioRouterAccess.exe)
+          actual_setup_bytes=$(stat -c '%s' AudioRouterAccess-Setup.exe)
+          actual_portable_sha=$(sha256sum AudioRouterAccess.exe | cut -d' ' -f1)
+          actual_setup_sha=$(sha256sum AudioRouterAccess-Setup.exe | cut -d' ' -f1)
+          [[ "$actual_portable_bytes" == "$PORTABLE_BYTES" ]]
+          [[ "$actual_setup_bytes" == "$SETUP_BYTES" ]]
+          [[ "$actual_portable_sha" == "$PORTABLE_SHA256" ]]
+          [[ "$actual_setup_sha" == "$SETUP_SHA256" ]]
+          printf 'Portable verified: %s bytes, SHA-256 %s\n' "$actual_portable_bytes" "$actual_portable_sha"
+          printf 'Setup verified: %s bytes, SHA-256 %s\n' "$actual_setup_bytes" "$actual_setup_sha"
+      - name: Prepare corrected release notes and updater files
+        env:
+          PORTABLE_SHA256: ${{ inputs.portable_sha256 }}
+          SETUP_SHA256: ${{ inputs.setup_sha256 }}
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+
+          notes = '''# AudioRouterAccess 2.0.0
+
+          Dos formas de usarlo:
+          - `AudioRouterAccess-Setup.exe`: instalador.
+          - `AudioRouterAccess.exe`: versión portátil, un solo archivo y sin instalar .NET.
+
+          ## Novedades
+
+          Esta es la actualización más grande de AudioRouterAccess desde la versión 1.2.0. Renueva la ventana, añade una grabadora, permite usar varias salidas al mismo tiempo y da más control.
+
+          - Ventana organizada en tres pestañas: Captura, Salidas y Grabación; puedes cambiar con Ctrl+Tab, Ctrl+Mayús+Tab o ir a una pestaña con Ctrl+1, Ctrl+2 y Ctrl+3.
+          - Captura y Grabación tienen casillas independientes por ventana. Las marcas guardadas solo se restauran automáticamente cuando el programa tiene una sola ventana.
+          - Varias ventanas del mismo proceso, como Microsoft Edge, aparecen en una sola fila fija. La marca sigue a la misma ventana aunque cambie el título; si se cierra y vuelve a abrir, queda desmarcada.
+          - Letras Alt funcionan desde cualquier pestaña y llevan directamente a los controles.
+          - Grabadora para grabar programas aunque no los envíes a una salida, en una mezcla o en archivos separados, en WAV o MP3.
+          - Pausa y reanudación de la grabación con botón o atajo global, en el mismo archivo y sin cortes ni espacios vacíos.
+          - Volumen general y por programa para la grabación, de 0 a 100; 50 conserva el volumen original y no cambia el de las salidas.
+          - Hasta cuatro salidas simultáneas. Cada salida tiene volumen, silencio, atajos, selección de programas y control independiente de si envía la voz de NVDA. Puedes añadir o quitar salidas sin detener la captura.
+          - Puedes sumar la voz de NVDA a lo que capturas sin cambiar las demás selecciones.
+          - Ayuda integrada en español: F1 abre la ayuda completa y Mayús+F1 la ayuda rápida para avanzados.
+          - Atajos asignables para casi todas las acciones desde Opciones, Atajos de teclado; las acciones sin tecla de fábrica aparecen como «Sin atajo».
+          - Búfer de audio configurable de 500 a 3000 ms e intervalo de actualización de ventanas de 3, 5, 10 o 30 segundos, o desactivado.
+          - Menos trabajo repetido, listas más ágiles y menor uso de recursos cuando el programa está en la bandeja sin tareas activas.
+          - Registro más claro del estado de cada fuente de grabación cada 10 segundos; las fuentes que dejan de entregar audio se reinician automáticamente.
+
+          SHA-256 de `AudioRouterAccess.exe`: {portable_sha}
+          SHA-256 de `AudioRouterAccess-Setup.exe`: {setup_sha}
+
+          Los programas no están firmados, así que Windows SmartScreen puede avisar. Elige «Más información» y luego «Ejecutar de todos modos».
+          '''.format(portable_sha=os.environ['PORTABLE_SHA256'], setup_sha=os.environ['SETUP_SHA256'])
+          Path('release-notes.md').write_text(notes, encoding='utf-8')
+
+          version = [
+              '2.0.0',
+              'https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.0.0/AudioRouterAccess.exe',
+              os.environ['PORTABLE_SHA256'],
+              'https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.0.0/AudioRouterAccess-Setup.exe',
+              os.environ['SETUP_SHA256'],
+              'Ventana organizada en tres pestañas: Captura, Salidas y Grabación, con accesos directos entre ellas.',
+              'Casillas independientes por ventana para Captura y Grabación; se restauran las marcas guardadas solo si el programa tiene una sola ventana.',
+              'Varias ventanas del mismo proceso aparecen en una sola fila y las marcas siguen a la ventana aunque cambie el título.',
+              'Grabadora para guardar una mezcla o archivos separados por programa, en WAV o MP3, aunque no se envíe el sonido a una salida.',
+              'Pausa y reanudación de la grabación en el mismo archivo, sin cortes ni espacios vacíos.',
+              'Volumen de grabación general y por programa, de 0 a 100; 50 conserva el volumen original.',
+              'Hasta cuatro salidas simultáneas, con volumen, silencio, atajos, programas y envío de voz NVDA independientes.',
+              'Puedes sumar la voz de NVDA a lo que capturas sin cambiar las demás selecciones.',
+              'Ayuda integrada en español: F1 para la ayuda completa y Mayús+F1 para la ayuda rápida para avanzados.',
+              'Atajos asignables para casi todas las acciones; las acciones sin tecla de fábrica aparecen como «Sin atajo».',
+              'Búfer de audio configurable entre 500 y 3000 ms e intervalo de actualización de ventanas ajustable o desactivado.',
+              'Menos trabajo repetido, listas más ágiles y menor uso de recursos cuando el programa está inactivo en la bandeja.',
+              'Registro más claro de la grabación y reinicio automático de las fuentes que dejan de entregar audio.'
+          ]
+          Path('version.txt').write_text('\n'.join(version) + '\n', encoding='utf-8')
+
+          changelog = Path('CHANGELOG.md')
+          old = changelog.read_text(encoding='utf-8')
+          section = '''## 2.0.0
+
+          - Ventana en tres pestañas: Captura, Salidas y Grabación, con navegación por Ctrl+Tab, Ctrl+Mayús+Tab y Ctrl+1/2/3.
+          - Selecciones independientes por ventana para Captura y Grabación; restauración segura de marcas guardadas y filas estables para ventanas del mismo proceso.
+          - Grabadora en WAV o MP3, como mezcla o archivos separados por programa, con pausa y reanudación sin huecos.
+          - Volumen general y por programa para grabaciones, sin alterar las salidas.
+          - Hasta cuatro salidas simultáneas, cada una con volumen, silencio, atajos, programas y envío de NVDA independientes; se pueden cambiar en vivo.
+          - Ayuda integrada, más atajos configurables, búfer e intervalo de actualización ajustables.
+          - Menos trabajo repetido, listas más ágiles, menor uso de recursos en bandeja y registro de grabación más claro.
+
+          '''
+          changelog.write_text(section + old.lstrip(), encoding='utf-8')
+
+          readme = Path('README.md')
+          text = readme.read_text(encoding='utf-8')
+          text = text.replace('> Versión 1.2.0.', '> Versión 2.0.0.', 1)
+          readme.write_text(text, encoding='utf-8')
+          PY
+      - name: Publish release and update updater metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PORTABLE_SHA256: ${{ inputs.portable_sha256 }}
+          SETUP_SHA256: ${{ inputs.setup_sha256 }}
+        run: |
+          gh release create v2.0.0 AudioRouterAccess.exe AudioRouterAccess-Setup.exe --title 'AudioRouterAccess 2.0.0' --notes-file release-notes.md --repo "$GITHUB_REPOSITORY"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add version.txt CHANGELOG.md README.md
+          git commit -m 'Publish AudioRouterAccess 2.0.0 updater metadata'
+          git push origin HEAD:main
+          gh release view v2.0.0 --repo "$GITHUB_REPOSITORY" --json url,tagName,isDraft,assets
