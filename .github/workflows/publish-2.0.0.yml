@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       portable_url:
-        description: Temporary direct URL for the validated portable EXE (d.tmpfile.link)
+        description: Temporary direct URL for the validated portable EXE (upload.83blue.com)
         required: true
         type: string
       portable_sha256:
@@ -16,7 +16,7 @@ on:
         required: true
         type: string
       setup_url:
-        description: Temporary direct URL for the validated setup EXE (d.tmpfile.link)
+        description: Temporary direct URL for the validated setup EXE (upload.83blue.com)
         required: true
         type: string
       setup_sha256:
@@ -47,8 +47,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          [[ "$PORTABLE_URL" == https://d.tmpfile.link/public/* ]]
-          [[ "$SETUP_URL" == https://d.tmpfile.link/public/* ]]
+          [[ "$PORTABLE_URL" == https://upload.83blue.com/api/download?token=* ]]
+          [[ "$SETUP_URL" == https://upload.83blue.com/api/download?token=* ]]
           [[ "$PORTABLE_SHA256" =~ ^[0-9a-f]{64}$ ]]
           [[ "$SETUP_SHA256" =~ ^[0-9a-f]{64}$ ]]
           [[ "$PORTABLE_BYTES" =~ ^[0-9]{7,8}$ ]]
