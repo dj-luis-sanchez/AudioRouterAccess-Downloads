@@ -1,18 +1,9 @@
-2.0.0
-https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.0.0/AudioRouterAccess.exe
-8f7c8d06baa106d16d36000303ce66acfe80c6bf32a57a534e2c1e61863fbcbe
-https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.0.0/AudioRouterAccess-Setup.exe
-d81da62889a49cc1b84d4ff5617a606d5fb61bc274796550c7b6d31350d4a103
-Ventana organizada en tres pestañas: Captura, Salidas y Grabación, con accesos directos entre ellas.
-Casillas independientes por ventana para Captura y Grabación; se restauran las marcas guardadas solo si el programa tiene una sola ventana.
-Varias ventanas del mismo proceso aparecen en una sola fila y las marcas siguen a la ventana aunque cambie el título.
-Grabadora para guardar una mezcla o archivos separados por programa, en WAV o MP3, aunque no se envíe el sonido a una salida.
-Pausa y reanudación de la grabación en el mismo archivo, sin cortes ni espacios vacíos.
-Volumen de grabación general y por programa, de 0 a 100; 50 conserva el volumen original.
-Hasta cuatro salidas simultáneas, con volumen, silencio, atajos, programas y envío de voz NVDA independientes.
-Puedes sumar la voz de NVDA a lo que capturas sin cambiar las demás selecciones.
-Ayuda integrada en español: F1 para la ayuda completa y Mayús+F1 para la ayuda rápida para avanzados.
-Atajos asignables para casi todas las acciones; las acciones sin tecla de fábrica aparecen como «Sin atajo».
-Búfer de audio configurable entre 500 y 3000 ms e intervalo de actualización de ventanas ajustable o desactivado.
-Menos trabajo repetido, listas más ágiles y menor uso de recursos cuando el programa está inactivo en la bandeja.
-Registro más claro de la grabación y reinicio automático de las fuentes que dejan de entregar audio.
+2.0.1
+https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.0.1/AudioRouterAccess.exe
+7c636c2f70db18a006689713e42b62920242c00de97465becfff3ebf3d3c56f9
+https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.0.1/AudioRouterAccess-Setup.exe
+051863fbf5564af4411eb6d61cf12e69afbfc8b74821f9e0da430e60fe8cedaf
+Aviso cuando NVDA cuelga de un programa marcado: su voz va con ese programa aunque la casilla de NVDA esté apagada. Se dice en la barra de estado y en el registro.
+NVDA ya no se descarta por error al calcular de qué programa depende.
+El registro de Iniciar anota si la casilla de NVDA está marcada y de qué programa cuelga NVDA.
+La ayuda explica qué controla la casilla de NVDA y cómo separarlo: abrir NVDA después de ese programa.
