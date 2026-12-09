@@ -1,0 +1,89 @@
+name: Publish AudioRouterAccess 2.0.2
+
+on:
+  workflow_dispatch:
+    inputs:
+      portable_url:
+        description: Temporary capability URL for the validated portable EXE
+        required: true
+        type: string
+      portable_sha256:
+        description: SHA-256 printed by the build run
+        required: true
+        type: string
+      portable_bytes:
+        description: Byte count printed by the build run
+        required: true
+        type: string
+      setup_url:
+        description: Temporary capability URL for the validated setup EXE
+        required: true
+        type: string
+      setup_sha256:
+        description: SHA-256 printed by the build run
+        required: true
+        type: string
+      setup_bytes:
+        description: Byte count printed by the build run
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify both executables
+        env:
+          PORTABLE_URL: ${{ inputs.portable_url }}
+          PORTABLE_SHA256: ${{ inputs.portable_sha256 }}
+          PORTABLE_BYTES: ${{ inputs.portable_bytes }}
+          SETUP_URL: ${{ inputs.setup_url }}
+          SETUP_SHA256: ${{ inputs.setup_sha256 }}
+          SETUP_BYTES: ${{ inputs.setup_bytes }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$PORTABLE_URL" =~ ^https://upload\.83blue\.com/f/[A-Za-z0-9_-]+/[A-Za-z0-9_-]+$ ]]
+          [[ "$SETUP_URL" =~ ^https://upload\.83blue\.com/f/[A-Za-z0-9_-]+/[A-Za-z0-9_-]+$ ]]
+          [[ "$PORTABLE_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$SETUP_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$PORTABLE_BYTES" =~ ^[0-9]{7,8}$ ]]
+          [[ "$SETUP_BYTES" =~ ^[0-9]{7,8}$ ]]
+          curl --fail --location --silent --show-error "$PORTABLE_URL" --output AudioRouterAccess.exe
+          curl --fail --location --silent --show-error "$SETUP_URL" --output AudioRouterAccess-Setup.exe
+          [[ "$(stat -c '%s' AudioRouterAccess.exe)" == "$PORTABLE_BYTES" ]]
+          [[ "$(stat -c '%s' AudioRouterAccess-Setup.exe)" == "$SETUP_BYTES" ]]
+          [[ "$(sha256sum AudioRouterAccess.exe | cut -d' ' -f1)" == "$PORTABLE_SHA256" ]]
+          [[ "$(sha256sum AudioRouterAccess-Setup.exe | cut -d' ' -f1)" == "$SETUP_SHA256" ]]
+          echo "Both executables verified"
+      - name: Prepare release notes and updater metadata
+        env:
+          PORTABLE_SHA256: ${{ inputs.portable_sha256 }}
+          SETUP_SHA256: ${{ inputs.setup_sha256 }}
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+          nov = ['Las filas de la lista de ventanas muestran siempre el título de la ventana principal del programa; si tiene varias ventanas en el mismo proceso, se agrega el conteo, por ejemplo "Mi proyecto - REAPER (reaper, 2 ventanas)".', 'Dos procesos del mismo programa abiertos a la vez, como dos proyectos de REAPER, ya no aparecen con el mismo texto en la lista: cada fila dice su propio título y se marcan por separado.']
+          base = 'https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.0.2/'
+          notes = '# AudioRouterAccess 2.0.2\n\nDos formas de usarlo:\n- `AudioRouterAccess-Setup.exe`: instalador.\n- `AudioRouterAccess.exe`: versión portátil, un solo archivo y sin instalar .NET.\n\n## Novedades\n\n' + '\n'.join('- ' + n for n in nov)
+          notes += '\n\nSHA-256 de `AudioRouterAccess.exe`: ' + os.environ['PORTABLE_SHA256'] + '\nSHA-256 de `AudioRouterAccess-Setup.exe`: ' + os.environ['SETUP_SHA256'] + '\n\nLos programas no están firmados, así que Windows SmartScreen puede avisar. Elige «Más información» y luego «Ejecutar de todos modos».\n'
+          Path('release-notes.md').write_text(notes, encoding='utf-8')
+          feed = ['2.0.2', base + 'AudioRouterAccess.exe', os.environ['PORTABLE_SHA256'], base + 'AudioRouterAccess-Setup.exe', os.environ['SETUP_SHA256']] + nov
+          Path('version.txt').write_text('\n'.join(feed) + '\n', encoding='utf-8')
+          PY
+      - name: Publish release and update updater feed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v2.0.2 AudioRouterAccess.exe AudioRouterAccess-Setup.exe --title 'AudioRouterAccess 2.0.2' --notes-file release-notes.md --repo "$GITHUB_REPOSITORY"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add version.txt
+          git commit -m 'Publish AudioRouterAccess 2.0.2 updater metadata'
+          git push origin HEAD:main
+          gh release view v2.0.2 --repo "$GITHUB_REPOSITORY" --json url,tagName,isDraft,assets
