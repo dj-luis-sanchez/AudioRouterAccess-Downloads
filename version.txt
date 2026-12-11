@@ -1,7 +1,8 @@
-2.0.2
-https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.0.2/AudioRouterAccess.exe
-b16d9c6ac8155e2dc0617e859179a3d93cbc0aa2a0b56d1849c32b4dfc8bb45c
-https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.0.2/AudioRouterAccess-Setup.exe
-7758519d02c96d9704098c6b99d0a76d752c4384a1ac63213a97db998105dd02
-Las filas de la lista de ventanas muestran siempre el título de la ventana principal del programa; si tiene varias ventanas en el mismo proceso, se agrega el conteo, por ejemplo "Mi proyecto - REAPER (reaper, 2 ventanas)".
-Dos procesos del mismo programa abiertos a la vez, como dos proyectos de REAPER, ya no aparecen con el mismo texto en la lista: cada fila dice su propio título y se marcan por separado.
+2.0.3
+https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.0.3/AudioRouterAccess.exe
+4532f6611c5ad8a7e87004ba8d75a716a44f89718a238a202b190714fbbd8669
+https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.0.3/AudioRouterAccess-Setup.exe
+9cbbc31733abe4904719dd50a1d447fa106c6bd45db5dc38beadf22cba8240a4
+Atajo global Ctrl+Alt+Mayús+M para silenciar y volver a activar el micrófono desde cualquier ventana, con la ventana minimizada o en la bandeja. NVDA dice si quedó silenciado o activo.
+Casilla Micrófono silenciado junto al cuadro de micrófono, y opción Silenciar micrófono en el menú Captura.
+Cuando otro programa ya usa una combinación global, el programa lo avisa en la barra de estado y con NVDA, no solo en el registro.
