@@ -1,8 +1,7 @@
-2.0.3
-https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.0.3/AudioRouterAccess.exe
-4532f6611c5ad8a7e87004ba8d75a716a44f89718a238a202b190714fbbd8669
-https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.0.3/AudioRouterAccess-Setup.exe
-9cbbc31733abe4904719dd50a1d447fa106c6bd45db5dc38beadf22cba8240a4
-Atajo global Ctrl+Alt+Mayús+M para silenciar y volver a activar el micrófono desde cualquier ventana, con la ventana minimizada o en la bandeja. NVDA dice si quedó silenciado o activo.
-Casilla Micrófono silenciado junto al cuadro de micrófono, y opción Silenciar micrófono en el menú Captura.
-Cuando otro programa ya usa una combinación global, el programa lo avisa en la barra de estado y con NVDA, no solo en el registro.
+2.0.4
+https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.0.4/AudioRouterAccess.exe
+e8ac3af3fd74d0185e68f8bc94418848425e56718002696945144b9582929b3b
+https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.0.4/AudioRouterAccess-Setup.exe
+2a373ffe2e5e7266239ff14f6a2510a728ba5c7096272d99eae8da785c14ee4a
+Volumen del micrófono: un deslizador de cero a cien debajo del cuadro de micrófono, que se ajusta con la captura en marcha sin detenerla. Cien es el micrófono tal como llega y no amplifica; abajo de cien se oye más bajo. Se alcanza con Tab y el volumen se guarda entre sesiones.
+Si quitas el silencio del micrófono con el volumen en cero, NVDA dice «Micrófono activado, volumen en cero».
