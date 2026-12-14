@@ -1,8 +1,8 @@
 2.1.1
 https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.1.1/AudioRouterAccess.exe
 9f83d308fd93edd3700a1574ee613e8e0b46b14354e034bb7c95a52579e09b86
-sin-instalador-todavia-2.1.1
-sin-instalador-todavia
+https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.1.1/AudioRouterAccess-Setup.exe
+bfedaa051073f4939f92ec580c8528277601391b2e1b53dd0d75bf5119fcd2cc
 La pestaña de Captura queda igual que en la 2.0.5, con sus siete renglones y todo en su lugar. Los controles del monitor del micrófono no agregan renglones: la casilla Escuchar el micrófono va junto a la de Micrófono silenciado, y el cuadro Escuchar por y el Volumen del monitor comparten el renglón del volumen con el deslizador del micrófono.
 Una sola copia del programa: al abrir el programa estando ya abierto, se muestra la ventana que ya tenías y la nueva se cierra sola. Los atajos globales son los de la ventana que ves, sin segundo icono en la bandeja y sin atajos perdidos.
 Apps de la Tienda: la lista muestra el proceso real de la app, por ejemplo Telegram, en lugar del marco de Windows, y esa es la que se captura. Si no lo encuentra, la fila dice App de la Tienda y al marcarla se avisa que así no se puede capturar, con la sugerencia de usar la versión de escritorio.
