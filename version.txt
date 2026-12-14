@@ -1,9 +1,9 @@
-2.1.1
-https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.1.1/AudioRouterAccess.exe
-9f83d308fd93edd3700a1574ee613e8e0b46b14354e034bb7c95a52579e09b86
-https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.1.1/AudioRouterAccess-Setup.exe
-bfedaa051073f4939f92ec580c8528277601391b2e1b53dd0d75bf5119fcd2cc
-La pestaña de Captura queda igual que en la 2.0.5, con sus siete renglones y todo en su lugar. Los controles del monitor del micrófono no agregan renglones: la casilla Escuchar el micrófono va junto a la de Micrófono silenciado, y el cuadro Escuchar por y el Volumen del monitor comparten el renglón del volumen con el deslizador del micrófono.
-Una sola copia del programa: al abrir el programa estando ya abierto, se muestra la ventana que ya tenías y la nueva se cierra sola. Los atajos globales son los de la ventana que ves, sin segundo icono en la bandeja y sin atajos perdidos.
-Apps de la Tienda: la lista muestra el proceso real de la app, por ejemplo Telegram, en lugar del marco de Windows, y esa es la que se captura. Si no lo encuentra, la fila dice App de la Tienda y al marcarla se avisa que así no se puede capturar, con la sugerencia de usar la versión de escritorio.
-Monitor del micrófono: casilla Escuchar el micrófono, cuadro Escuchar por y Volumen del monitor en la pestaña Captura, con atajo global Ctrl+Alt+Mayús+E. Arranca apagado en cada captura, sigue al Predeterminado de Windows en vivo y se calla cuando silencias el micrófono.
+2.1.2
+https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.1.2/AudioRouterAccess.exe
+d68a81854250fcd8892cc4316291727dd4f85dab4bb3bb7abe58fc3ebf53db7c
+https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.1.2/AudioRouterAccess-Setup.exe
+ea574ca59ecffa4e55df0eea988b8eabd6ce3d6b6e1c6cf244df453c24cc96d9
+El micrófono y los programas dejan de perder agudos. El corrector que ajusta la velocidad de lectura para que el búfer no se llene ni se vacíe ya no toca el audio cuando no hace falta: mientras el búfer está dentro de cinco milisegundos de su objetivo, la lectura va sobre muestras enteras y la copia es literal, sin filtro ninguno. Antes remuestreaba siempre, con interpolación lineal, y eso atenuaba hasta dos decibeles los agudos y además los movía solo, que es lo que se sentía como que la calidad del micrófono cambiaba.
+Cuando sí hay que corregir, ahora interpola en cúbica en vez de lineal, así que la corrección no se oye.
+El registro anota el formato del micrófono y la frecuencia de cada salida, para saber de un vistazo si hubo remuestreo.
+No cambia el retraso: el colchón y el búfer de salida siguen exactamente iguales.
