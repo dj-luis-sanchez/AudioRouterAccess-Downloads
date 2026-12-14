@@ -1,7 +1,8 @@
-2.0.5
-https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.0.5/AudioRouterAccess.exe
-583c3b14794d1b7526faedb51c2174eee60ad5c9515383b58e62d0984734d884
-https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.0.5/AudioRouterAccess-Setup.exe
-59c2bcafc06312aac7f511baf278c76a62449d61595d3fbfc8fc592461990640
-Corregido un defecto que metía chasquidos leves y continuos en el micrófono mientras estaba activo. Ahora se abre avisando por eventos, así que su audio llega parejo y sin retraso extra; si el equipo no acepta ese modo, se abre con sondeo y un colchón más grande.
-El registro anota, al detener la captura, en qué modo quedó el micrófono y cuántos huecos tuvo.
+2.1.0
+https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.1.0/AudioRouterAccess.exe
+79ade51b3fddd1caf277d29738810317e70c0e68472bbd280b475eda0a3470b8
+sin-instalador-todavia-2.1.0
+sin-instalador-todavia
+Una sola copia del programa: al abrir el programa estando ya abierto, se muestra la ventana que ya tenías y la nueva se cierra sola. Los atajos globales son los de la ventana que ves, sin segundo icono en la bandeja y sin atajos perdidos.
+Apps de la Tienda: la lista muestra el proceso real de la app, por ejemplo Telegram, en lugar del marco de Windows, y esa es la que se captura. Si no lo encuentra, la fila dice App de la Tienda y al marcarla se avisa que así no se puede capturar, con la sugerencia de usar la versión de escritorio.
+Monitor del micrófono: casilla Escuchar el micrófono, cuadro Escuchar por y Volumen del monitor en la pestaña Captura, con atajo global Ctrl+Alt+Mayús+E. Arranca apagado en cada captura, sigue al Predeterminado de Windows en vivo y se calla cuando silencias el micrófono.
