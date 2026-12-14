@@ -1,0 +1,49 @@
+name: Build AudioRouterAccess 2.1.1 installer
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-setup:
+    runs-on: windows-latest
+    steps:
+      - name: Download and verify portable 2.1.1
+        shell: pwsh
+        run: |
+          $url = 'https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.1.1/AudioRouterAccess.exe'
+          Invoke-WebRequest -Uri $url -OutFile "$env:RUNNER_TEMP\AudioRouterAccess.exe" -UseBasicParsing
+          $h = (Get-FileHash "$env:RUNNER_TEMP\AudioRouterAccess.exe" -Algorithm SHA256).Hash.ToLower()
+          Write-Host "portable sha256: $h"
+          if ($h -ne '9f83d308fd93edd3700a1574ee613e8e0b46b14354e034bb7c95a52579e09b86') { throw 'portable sha mismatch' }
+
+      - name: Write the Inno Setup script
+        shell: pwsh
+        run: |
+          $b64 = '77u/OyBJbnN0YWxhZG9yIGRlIEF1ZGlvUm91dGVyQWNjZXNzIChJbm5vIFNldHVwIDYpLgo7IENvbXBpbGFyOiBpc2NjIC9EQXBwVmVyc2lvbj0xLjAuMCAvREV4ZVBhdGg9QzpccnV0YVxBdWRpb1JvdXRlckFjY2Vzcy5leGUgaW5zdGFsbGVyXEF1ZGlvUm91dGVyQWNjZXNzLmlzcwojaWZuZGVmIEFwcFZlcnNpb24KICAjZGVmaW5lIEFwcFZlcnNpb24gIjEuMC4wIgojZW5kaWYKI2lmbmRlZiBFeGVQYXRoCiAgI2RlZmluZSBFeGVQYXRoICIuLlxwdWJsaXNoXEF1ZGlvUm91dGVyQWNjZXNzLmV4ZSIKI2VuZGlmCgpbU2V0dXBdCkFwcElkPXt7OEYzQjJBNjQtNUMxRS00QjdBLTlEMjAtQTFCMEMzRDRFNUY2fQpBcHBOYW1lPUF1ZGlvUm91dGVyQWNjZXNzCkFwcFZlcnNpb249eyNBcHBWZXJzaW9ufQpBcHBQdWJsaXNoZXI9THVpcyBTw6FuY2hlegpEZWZhdWx0RGlyTmFtZT17YXV0b3BmfVxBdWRpb1JvdXRlckFjY2VzcwpEZWZhdWx0R3JvdXBOYW1lPUF1ZGlvUm91dGVyQWNjZXNzClVuaW5zdGFsbERpc3BsYXlJY29uPXthcHB9XEF1ZGlvUm91dGVyQWNjZXNzLmV4ZQpPdXRwdXRCYXNlRmlsZW5hbWU9QXVkaW9Sb3V0ZXJBY2Nlc3MtU2V0dXAKT3V0cHV0RGlyPS4uXGluc3RhbGxlci1vdXRwdXQKQ29tcHJlc3Npb249bHptYTIKU29saWRDb21wcmVzc2lvbj15ZXMKQXJjaGl0ZWN0dXJlc0FsbG93ZWQ9eDY0Y29tcGF0aWJsZQpBcmNoaXRlY3R1cmVzSW5zdGFsbEluNjRCaXRNb2RlPXg2NGNvbXBhdGlibGUKUHJpdmlsZWdlc1JlcXVpcmVkPWFkbWluCkNsb3NlQXBwbGljYXRpb25zPXllcwpSZXN0YXJ0QXBwbGljYXRpb25zPW5vCkRpc2FibGVQcm9ncmFtR3JvdXBQYWdlPXllcwpXaXphcmRTdHlsZT1jbGFzc2ljCgpbTGFuZ3VhZ2VzXQpOYW1lOiAic3BhbmlzaCI7IE1lc3NhZ2VzRmlsZTogImNvbXBpbGVyOkxhbmd1YWdlc1xTcGFuaXNoLmlzbCIKCltUYXNrc10KTmFtZTogInN0YXJ0dXAiOyBEZXNjcmlwdGlvbjogIkluaWNpYXIgY29uIFdpbmRvd3MiOyBGbGFnczogdW5jaGVja2VkCk5hbWU6ICJkZXNrdG9waWNvbiI7IERlc2NyaXB0aW9uOiAiQ3JlYXIgYWNjZXNvIGRpcmVjdG8gZW4gZWwgZXNjcml0b3JpbyI7IEZsYWdzOiB1bmNoZWNrZWQKCltGaWxlc10KU291cmNlOiAieyNFeGVQYXRofSI7IERlc3REaXI6ICJ7YXBwfSI7IERlc3ROYW1lOiAiQXVkaW9Sb3V0ZXJBY2Nlc3MuZXhlIjsgRmxhZ3M6IGlnbm9yZXZlcnNpb24KCltJY29uc10KTmFtZTogInthdXRvcHJvZ3JhbXN9XEF1ZGlvUm91dGVyQWNjZXNzIjsgRmlsZW5hbWU6ICJ7YXBwfVxBdWRpb1JvdXRlckFjY2Vzcy5leGUiCk5hbWU6ICJ7YXV0b2Rlc2t0b3B9XEF1ZGlvUm91dGVyQWNjZXNzIjsgRmlsZW5hbWU6ICJ7YXBwfVxBdWRpb1JvdXRlckFjY2Vzcy5leGUiOyBUYXNrczogZGVza3RvcGljb24KCltSZWdpc3RyeV0KUm9vdDogSEtDVTsgU3Via2V5OiAiU29mdHdhcmVcTWljcm9zb2Z0XFdpbmRvd3NcQ3VycmVudFZlcnNpb25cUnVuIjsgVmFsdWVUeXBlOiBzdHJpbmc7IFZhbHVlTmFtZTogIkF1ZGlvUm91dGVyQWNjZXNzIjsgVmFsdWVEYXRhOiAiIiJ7YXBwfVxBdWRpb1JvdXRlckFjY2Vzcy5leGUiIiAtLWJhbmRlamEiOyBUYXNrczogc3RhcnR1cAoKW1J1bl0KOyBJbnN0YWxhY2lvbiBub3JtYWw6IGNhc2lsbGEgZmluYWwgcGFyYSBhYnJpciBlbCBwcm9ncmFtYS4gQWN0dWFsaXphY2lvbiBzaWxlbmNpb3NhOiBzZSBhYnJlIHNvbGEsIHNpbiBwcml2aWxlZ2lvcyBkZSBhZG1pbmlzdHJhZG9yLgpGaWxlbmFtZTogInthcHB9XEF1ZGlvUm91dGVyQWNjZXNzLmV4ZSI7IERlc2NyaXB0aW9uOiAiQWJyaXIgQXVkaW9Sb3V0ZXJBY2Nlc3MiOyBGbGFnczogbm93YWl0IHBvc3RpbnN0YWxsIHNraXBpZnNpbGVudCBydW5hc29yaWdpbmFsdXNlcgpGaWxlbmFtZTogInthcHB9XEF1ZGlvUm91dGVyQWNjZXNzLmV4ZSI7IEZsYWdzOiBub3dhaXQgcnVuYXNvcmlnaW5hbHVzZXI7IENoZWNrOiBXaXphcmRTaWxlbnQKCltDb2RlXQpwcm9jZWR1cmUgQ3VyVW5pbnN0YWxsU3RlcENoYW5nZWQoQ3VyVW5pbnN0YWxsU3RlcDogVFVuaW5zdGFsbFN0ZXApOwpiZWdpbgogIGlmIEN1clVuaW5zdGFsbFN0ZXAgPSB1c1Bvc3RVbmluc3RhbGwgdGhlbgogICAgUmVnRGVsZXRlVmFsdWUoSEtDVSwgJ1NvZnR3YXJlXE1pY3Jvc29mdFxXaW5kb3dzXEN1cnJlbnRWZXJzaW9uXFJ1bicsICdBdWRpb1JvdXRlckFjY2VzcycpOwplbmQ7Cg=='
+          New-Item -ItemType Directory -Force -Path "$env:RUNNER_TEMP\installer" | Out-Null
+          [IO.File]::WriteAllBytes("$env:RUNNER_TEMP\installer\AudioRouterAccess.iss", [Convert]::FromBase64String($b64))
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: choco install innosetup --no-progress -y
+
+      - name: Compile installer
+        shell: pwsh
+        run: |
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DAppVersion=2.1.1" "/DExePath=$env:RUNNER_TEMP\AudioRouterAccess.exe" "$env:RUNNER_TEMP\installer\AudioRouterAccess.iss"
+          if ($LASTEXITCODE -ne 0) { throw 'ISCC failed' }
+          Get-ChildItem "$env:RUNNER_TEMP\installer-output" | Format-Table Name,Length
+
+      - name: Upload installer to the v2.1.1 release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $setup = "$env:RUNNER_TEMP\installer-output\AudioRouterAccess-Setup.exe"
+          if (-not (Test-Path $setup)) { throw 'installer not found' }
+          Write-Host "setup bytes: $((Get-Item $setup).Length)"
+          Write-Host "setup sha256: $((Get-FileHash $setup -Algorithm SHA256).Hash.ToLower())"
+          gh release upload v2.1.1 $setup --repo dj-luis-sanchez/AudioRouterAccess-Downloads --clobber
