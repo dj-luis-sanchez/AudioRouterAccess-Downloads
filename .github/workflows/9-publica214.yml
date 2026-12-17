@@ -1,0 +1,116 @@
+name: Publicar AudioRouterAccess 2.1.4
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar y verificar el portatil
+        env:
+          PORTABLE_URL: 'https://upload.83blue.com/f/0c864ad1daca57b65b54/132aa1c624e2b6f5b40dbf5cfe8e89da'
+          PORTABLE_SHA256: 'b3716ff8127cafc2c3a04b272c893b867dac53039afe2e53509e81edf282f89b'
+          PORTABLE_BYTES: '52121890'
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error "$PORTABLE_URL" --output AudioRouterAccess.exe
+          [[ "$(stat -c '%s' AudioRouterAccess.exe)" == "$PORTABLE_BYTES" ]]
+          [[ "$(sha256sum AudioRouterAccess.exe | cut -d' ' -f1)" == "$PORTABLE_SHA256" ]]
+          echo "portatil verificado"
+      - name: Crear la version 2.1.4 con el portatil
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cat > release-notes.md <<'MD'
+          # AudioRouterAccess 2.1.4
+
+          Dos formas de usarlo:
+          - `AudioRouterAccess-Setup.exe`: instalador.
+          - `AudioRouterAccess.exe`: versión portátil, un solo archivo y sin instalar .NET.
+
+          El instalador se agrega en unos minutos.
+          MD
+          gh release create v2.1.4 AudioRouterAccess.exe --title 'AudioRouterAccess 2.1.4' --notes-file release-notes.md --repo "$GITHUB_REPOSITORY"
+          gh release view v2.1.4 --repo "$GITHUB_REPOSITORY" --json url,tagName,isDraft,assets
+
+  aviso:
+    needs: publicar
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Esperar el instalador en la version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 60); do
+            if gh release view v2.1.4 --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' | grep -qx 'AudioRouterAccess-Setup.exe'; then
+              echo "el instalador ya esta en la version"
+              exit 0
+            fi
+            echo "todavia no esta, espero treinta segundos ($i)"
+            sleep 30
+          done
+          echo "el instalador no llego en treinta minutos"
+          exit 1
+      - name: Bajar los dos archivos y escribir el aviso de version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release download v2.1.4 --repo "$GITHUB_REPOSITORY" --pattern 'AudioRouterAccess.exe' --dir . --clobber
+          gh release download v2.1.4 --repo "$GITHUB_REPOSITORY" --pattern 'AudioRouterAccess-Setup.exe' --dir . --clobber
+          ls -l AudioRouterAccess.exe AudioRouterAccess-Setup.exe
+          cat > novedades.txt <<'TXT'
+          El monitor del micrófono ya no se retrasa. Antes su búfer no tenía corrección de ninguna clase y, cuando se llenaba, se quedaba con el audio viejo y tiraba el nuevo, así que el atraso se le pegaba hasta apagarlo y prenderlo. Ahora el monitor tiene su propio corrector: si el búfer se mueve un poco, lo devuelve variando apenas la velocidad de lectura, y si se va lejos, lo reajusta de golpe con un desvanecido de quince milisegundos, sin que haya que reiniciar nada.
+          El retraso del monitor queda en unos setenta y cinco milisegundos y ahí se queda: veinticinco de colchón, veinte del bloque de captura y treinta de su salida. Antes empezaba en ochenta y se le iba a doscientos.
+          El monitor ya no copia la latencia de salida del programa: usa la menor entre esa y treinta, para que no se le vaya al doble si un día la sube para las salidas.
+          El mismo corrector, con las mismas reglas, quedó también en el camino del micrófono hacia las salidas, que antes tardaba hasta un minuto en recuperarse.
+          El búfer del micrófono baja de quinientos a ciento cincuenta milisegundos, y cuando hay que tirar audio se tira el viejo, nunca el nuevo.
+          El registro anota cada diez segundos cómo van los dos búferes y cuántos reajustes hubo.
+          Corregido el listado de ventanas. Antes cada fila se identificaba por el título de la ventana, y el título cambia solo: Reaper le pone el nombre del proyecto, el asterisco de modificado, el estado de grabación. Cuando el título cambiaba, la fila perdía su identidad, la selección no se podía devolver a su lugar y la marca caía en otra fila, así que marcabas una ventana y aparecía marcada otra, y al cerrar una ventana pasaba lo mismo.
+          Ahora cada fila se identifica por el proceso, que no cambia mientras el programa está abierto, así que la marca y la selección se quedan donde deben aunque el título cambie.
+          De paso quedó corregido un choque de nombres: dos programas distintos con el mismo nombre y el mismo título de ventana compartían identidad, y marcar uno marcaba el otro.
+          TXT
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, os
+          nov = [l.strip() for l in Path('novedades.txt').read_text(encoding='utf-8').splitlines() if l.strip()]
+          def sha(p):
+              h = hashlib.sha256()
+              with open(p, 'rb') as f:
+                  for b in iter(lambda: f.read(1 << 20), b''):
+                      h.update(b)
+              return h.hexdigest()
+          exe, setup = 'AudioRouterAccess.exe', 'AudioRouterAccess-Setup.exe'
+          base = 'https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.1.4/'
+          psha, ssha = sha(exe), sha(setup)
+          print('PORTATIL_BYTES', os.path.getsize(exe))
+          print('PORTATIL_SHA', psha)
+          print('INSTALADOR_BYTES', os.path.getsize(setup))
+          print('INSTALADOR_SHA', ssha)
+          notes = '# AudioRouterAccess 2.1.4\n\nDos formas de usarlo:\n- `AudioRouterAccess-Setup.exe`: instalador.\n- `AudioRouterAccess.exe`: versión portátil, un solo archivo y sin instalar .NET.\n\n## Novedades\n\n' + '\n'.join('- ' + n for n in nov)
+          notes += '\n\nSHA-256 de `AudioRouterAccess.exe`: ' + psha + '\nSHA-256 de `AudioRouterAccess-Setup.exe`: ' + ssha + '\n\nLos programas no están firmados, así que Windows SmartScreen puede avisar. Elige «Más información» y luego «Ejecutar de todos modos».\n'
+          Path('release-notes.md').write_text(notes, encoding='utf-8')
+          feed = ['2.1.4', base + exe, psha, base + setup, ssha] + nov
+          Path('version.txt').write_text('\n'.join(feed) + '\n', encoding='utf-8')
+          print('VERSION_TXT_NOVEDADES', len(nov))
+          PY
+      - name: Publicar las novedades y el aviso de actualizacion
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release edit v2.1.4 --repo "$GITHUB_REPOSITORY" --notes-file release-notes.md
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add version.txt
+          git commit -m 'Aviso de version AudioRouterAccess 2.1.4'
+          git push origin HEAD:main
+          head -5 version.txt
+          gh release view v2.1.4 --repo "$GITHUB_REPOSITORY" --json url,tagName,isDraft,assets
