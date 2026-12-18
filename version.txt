@@ -1,8 +1,8 @@
-2.1.6
-https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.1.6/AudioRouterAccess.exe
-746fd82cf47637cfe7192093f15814b6f3d57553b06b176585af9e3416087def
-https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.1.6/AudioRouterAccess-Setup.exe
-1d66f3ed5e6317ebd7a4200d7dc752cf9101915e088b1ff1c9136af771a38b2c
-El listado de ventanas ya no abre con marcas viejas. Antes, al abrir el programa se volvían a marcar solos los programas que habías marcado alguna vez, y por eso podía aparecer casi todo marcado. Ahora al abrir no hay nada marcado, y lo que marques dura lo que dure la sesión.
-De paso se borran de los ajustes los nombres viejos que quedaban guardados de esas marcas.
-La marca ya no se puede pasar a otro programa cuando Windows le da el identificador de un proceso cerrado a uno nuevo: cada fila lleva el identificador y la hora en que arrancó el proceso, así que la marca solo sigue al mismo proceso.
+2.1.7
+https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.1.7/AudioRouterAccess.exe
+a47ad661768e3267c11c2c9e468f0b6f216af88918454b3889cc9e5896529f8d
+https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.1.7/AudioRouterAccess-Setup.exe
+9776fc02df8afb1ff55eaadb76bdab4ddb0cb263d23f9a596b68a9ec401a45ea
+La lista de ventanas ya no se mueve sola. Antes las filas se ordenaban por el título de la ventana, y el título cambia solo: REAPER le pone el nombre del proyecto y el asterisco de modificado, y cuando el programa tiene varias ventanas el renglón además lleva el conteo. Cada vez que eso cambiaba, la fila se iba a otro lugar de la lista, y al ir con las flechas el espacio caía en una fila distinta de la que acababas de oír.
+Ahora las filas se ordenan por el nombre del programa, que no cambia, y el título sigue dentro del renglón. Una ventana que cambia de título se queda en su lugar.
+Y mientras estás recorriendo la lista, el programa ya no la rearma: la pone al día cuando sales de ella. Así no se mueve nada debajo de tus dedos.
