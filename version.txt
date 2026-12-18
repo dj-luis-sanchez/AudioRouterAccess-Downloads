@@ -1,8 +1,8 @@
-2.1.7
-https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.1.7/AudioRouterAccess.exe
-a47ad661768e3267c11c2c9e468f0b6f216af88918454b3889cc9e5896529f8d
-https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.1.7/AudioRouterAccess-Setup.exe
-9776fc02df8afb1ff55eaadb76bdab4ddb0cb263d23f9a596b68a9ec401a45ea
-La lista de ventanas ya no se mueve sola. Antes las filas se ordenaban por el título de la ventana, y el título cambia solo: REAPER le pone el nombre del proyecto y el asterisco de modificado, y cuando el programa tiene varias ventanas el renglón además lleva el conteo. Cada vez que eso cambiaba, la fila se iba a otro lugar de la lista, y al ir con las flechas el espacio caía en una fila distinta de la que acababas de oír.
-Ahora las filas se ordenan por el nombre del programa, que no cambia, y el título sigue dentro del renglón. Una ventana que cambia de título se queda en su lugar.
-Y mientras estás recorriendo la lista, el programa ya no la rearma: la pone al día cuando sales de ella. Así no se mueve nada debajo de tus dedos.
+2.1.8
+https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.1.8/AudioRouterAccess.exe
+1991339784c2d016d3a410904c48d66e55e6f1a48bc807196c8e593404bfc31c
+https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.1.8/AudioRouterAccess-Setup.exe
+0d96f90ca7f5dd51bf6958feedb5f30f69ca88b157fad59fba4d469e774ca2eb
+La lista de ventanas ya no se vacía y se vuelve a llenar cada vez que cambia un título. Eso dejaba a medias el control de casillas y podía mostrar marcado un renglón que el programa no tenía marcado, casi siempre el primero de la lista.
+Ahora la lista se pone al día en el mismo lugar: los renglones que siguen se quedan con su casilla y su posición, y solo se les cambia el título cuando cambió. Los programas que se abren o se cierran se insertan o se quitan en su lugar.
+Y después de cada puesta al día, el programa revisa renglón por renglón que la casilla coincide con lo que tiene marcado, y la corrige. Lo que ves marcado es siempre lo que el programa tiene marcado.
