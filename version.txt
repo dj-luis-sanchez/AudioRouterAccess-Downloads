@@ -1,8 +1,8 @@
-2.1.5
-https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.1.5/AudioRouterAccess.exe
-ccd4795c6dc275722026b45efde126964292efe5c91c76c7464e4469e9b41a01
-https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.1.5/AudioRouterAccess-Setup.exe
-e883329d1fd77e9738292ee16ef64849ead86b0c594fee99aed78ca2d6bec879
-El micrófono ahora sale por la salida que tú quieras. En Salidas, cada salida tiene su casilla El micrófono sale por esta salida, igual que la de NVDA. Viene marcada en la salida principal y desmarcada en las adicionales, y se cambia con la captura en marcha, sin detenerla.
-La grabación ya puede llevar el micrófono. En Grabación hay una casilla Incluir el micrófono en la grabación: con una mezcla general el micrófono entra en el mismo archivo, y con un archivo por programa queda en su propio archivo. El micrófono se abre aparte para grabar, así que se puede grabar con él aunque no estés copiando sonido a ninguna salida.
-Se puede iniciar la captura sin marcar ningún programa, nomás con el micrófono elegido en Captura.
+2.1.6
+https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.1.6/AudioRouterAccess.exe
+746fd82cf47637cfe7192093f15814b6f3d57553b06b176585af9e3416087def
+https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.1.6/AudioRouterAccess-Setup.exe
+1d66f3ed5e6317ebd7a4200d7dc752cf9101915e088b1ff1c9136af771a38b2c
+El listado de ventanas ya no abre con marcas viejas. Antes, al abrir el programa se volvían a marcar solos los programas que habías marcado alguna vez, y por eso podía aparecer casi todo marcado. Ahora al abrir no hay nada marcado, y lo que marques dura lo que dure la sesión.
+De paso se borran de los ajustes los nombres viejos que quedaban guardados de esas marcas.
+La marca ya no se puede pasar a otro programa cuando Windows le da el identificador de un proceso cerrado a uno nuevo: cada fila lleva el identificador y la hora en que arrancó el proceso, así que la marca solo sigue al mismo proceso.
