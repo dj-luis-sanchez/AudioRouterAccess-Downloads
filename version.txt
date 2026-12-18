@@ -1,14 +1,8 @@
-2.1.4
-https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.1.4/AudioRouterAccess.exe
-b3716ff8127cafc2c3a04b272c893b867dac53039afe2e53509e81edf282f89b
-https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.1.4/AudioRouterAccess-Setup.exe
-035fcfeef5d7ee6fa68f937c3a9d93baecd3f2f92653c848c6da680e90be6d62
-El monitor del micrófono ya no se retrasa. Antes su búfer no tenía corrección de ninguna clase y, cuando se llenaba, se quedaba con el audio viejo y tiraba el nuevo, así que el atraso se le pegaba hasta apagarlo y prenderlo. Ahora el monitor tiene su propio corrector: si el búfer se mueve un poco, lo devuelve variando apenas la velocidad de lectura, y si se va lejos, lo reajusta de golpe con un desvanecido de quince milisegundos, sin que haya que reiniciar nada.
-El retraso del monitor queda en unos setenta y cinco milisegundos y ahí se queda: veinticinco de colchón, veinte del bloque de captura y treinta de su salida. Antes empezaba en ochenta y se le iba a doscientos.
-El monitor ya no copia la latencia de salida del programa: usa la menor entre esa y treinta, para que no se le vaya al doble si un día la sube para las salidas.
-El mismo corrector, con las mismas reglas, quedó también en el camino del micrófono hacia las salidas, que antes tardaba hasta un minuto en recuperarse.
-El búfer del micrófono baja de quinientos a ciento cincuenta milisegundos, y cuando hay que tirar audio se tira el viejo, nunca el nuevo.
-El registro anota cada diez segundos cómo van los dos búferes y cuántos reajustes hubo.
-Corregido el listado de ventanas. Antes cada fila se identificaba por el título de la ventana, y el título cambia solo: Reaper le pone el nombre del proyecto, el asterisco de modificado, el estado de grabación. Cuando el título cambiaba, la fila perdía su identidad, la selección no se podía devolver a su lugar y la marca caía en otra fila, así que marcabas una ventana y aparecía marcada otra, y al cerrar una ventana pasaba lo mismo.
-Ahora cada fila se identifica por el proceso, que no cambia mientras el programa está abierto, así que la marca y la selección se quedan donde deben aunque el título cambie.
-De paso quedó corregido un choque de nombres: dos programas distintos con el mismo nombre y el mismo título de ventana compartían identidad, y marcar uno marcaba el otro.
+2.1.5
+https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.1.5/AudioRouterAccess.exe
+ccd4795c6dc275722026b45efde126964292efe5c91c76c7464e4469e9b41a01
+https://github.com/dj-luis-sanchez/AudioRouterAccess-Downloads/releases/download/v2.1.5/AudioRouterAccess-Setup.exe
+e883329d1fd77e9738292ee16ef64849ead86b0c594fee99aed78ca2d6bec879
+El micrófono ahora sale por la salida que tú quieras. En Salidas, cada salida tiene su casilla El micrófono sale por esta salida, igual que la de NVDA. Viene marcada en la salida principal y desmarcada en las adicionales, y se cambia con la captura en marcha, sin detenerla.
+La grabación ya puede llevar el micrófono. En Grabación hay una casilla Incluir el micrófono en la grabación: con una mezcla general el micrófono entra en el mismo archivo, y con un archivo por programa queda en su propio archivo. El micrófono se abre aparte para grabar, así que se puede grabar con él aunque no estés copiando sonido a ninguna salida.
+Se puede iniciar la captura sin marcar ningún programa, nomás con el micrófono elegido en Captura.
